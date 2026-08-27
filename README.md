@@ -2,6 +2,8 @@
 
 Zamonaviy cyber-themed animatsiya dasturi Electron framework yordamida yaratilgan.
 
+**Sahifa:** [abduazizbobomalikovnode.github.io/hacking-animation/](https://abduazizbobomalikovnode.github.io/hacking-animation/)
+
 ## ✨ Xususiyatlar
 
 - 🎨 **3D Animatsiyalar** - WebGL va CSS 3D transformatsiyalar
