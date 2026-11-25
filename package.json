@@ -14,8 +14,7 @@
     "build-all": "electron-builder --win --mac --linux",
     "test": "echo \"No tests specified\" && exit 0",
     "lint": "echo \"No linting configured\" && exit 0",
-    "clean": "rimraf build dist",
-    "prebuild": "npm run clean"
+    "clean": "rimraf build"
   },
   "keywords": [
     "electron",
@@ -57,12 +56,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/umarcbs/hacking-animation.git"
+    "url": "https://github.com/AbduazizBobomalikovNode/hacking-animation.git"
   },
   "bugs": {
-    "url": "https://github.com/umarcbs/hacking-animation/issues"
+    "url": "https://github.com/AbduazizBobomalikovNode/hacking-animation/issues"
   },
-  "homepage": "https://github.com/umarcbs/hacking-animation#readme",
+  "homepage": "https://github.com/AbduazizBobomalikovNode/hacking-animation#readme",
   "build": {
     "appId": "com.example.hacking-animation",
     "productName": "Hacking Animation",
@@ -78,23 +77,24 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
-      "icon": "assets/icon.ico",
       "requestedExecutionLevel": "asInvoker"
     },
     "mac": {
-      "target": "dmg",
-      "icon": "assets/icon.icns"
+      "target": "dmg"
     },
     "linux": {
-      "target": "AppImage",
-      "icon": "assets/icon.png"
+      "target": "AppImage"
     },
     "nsis": {
       "oneClick": false,

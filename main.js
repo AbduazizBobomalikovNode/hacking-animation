@@ -1,4 +1,8 @@
-const { app, BrowserWindow, Menu, shell, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain, globalShortcut } = require('electron');
+
+// The window is unfocusable and not closable, so menu accelerators never fire.
+// This global shortcut works without focus and is the way to quit.
+const QUIT_SHORTCUT = 'CommandOrControl+Shift+Q';
 const path = require('path');
 
 // Keep a global reference of the window object
@@ -27,7 +31,6 @@ function createWindow() {
       contextIsolation: true,
       enableRemoteModule: false
     },
-    icon: path.join(__dirname, 'assets', 'icon.png'),
     title: 'Hacking Animation - Cyber Terminal',
     show: false, // Don't show until ready
     backgroundColor: '#00000000' // Transparent background
@@ -123,6 +126,15 @@ function createWindow() {
 app.whenReady().then(() => {
   createWindow();
 
+  // Quit from anywhere: closable:false blocks close(), so destroy the windows first
+  const registered = globalShortcut.register(QUIT_SHORTCUT, () => {
+    BrowserWindow.getAllWindows().forEach((w) => w.destroy());
+    app.quit();
+  });
+  if (!registered) {
+    console.warn(`Could not register ${QUIT_SHORTCUT}; quit from Task Manager instead.`);
+  }
+
   // On macOS, re-create window when dock icon is clicked
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -133,6 +145,10 @@ app.whenReady().then(() => {
 
 // Hide app from taskbar completely
 app.setAppUserModelId('com.example.hacking-animation.hidden');
+
+app.on('will-quit', () => {
+  globalShortcut.unregisterAll();
+});
 
 // Quit when all windows are closed
 app.on('window-all-closed', () => {
