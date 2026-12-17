@@ -2,6 +2,8 @@
 
 # Hacking Animation — Cyber Terminal
 
+📖 **Batafsil maqola (o'zbekcha):** [Hacking Animation: ish stoli ustida suzib turadigan shaffof terminal](https://blog.abdusoft.uz/hacking-animation-electron-shaffof-oyna)
+
 **Ish stoli ustida suzib turadigan, ramkasiz va shaffof "kiber-terminal" animatsiyasi. Electron'da yozilgan.**
 
 [![CI](https://github.com/AbduazizBobomalikovNode/hacking-animation/actions/workflows/ci.yml/badge.svg)](https://github.com/AbduazizBobomalikovNode/hacking-animation/actions/workflows/ci.yml)
